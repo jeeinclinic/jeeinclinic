@@ -42,8 +42,6 @@ QA = [
 ]
 
 GENERAL = [
-    ("진료를 받으면 눈물이 멎나요?",
-     "원인과 상태에 따라 경과가 다르고 결과를 미리 약속드릴 수는 없습니다. 진찰 후 원인으로 보이는 부분과 진료 방향, 생활 관리를 설명드리고 경과를 보며 조정합니다."),
     ("진료 예약은 어떻게 하나요?",
      "전화, 카카오톡 문의, 네이버 예약으로 가능합니다. 진료시간은 평일 9시 30분~20시 30분, 토요일 9시~15시입니다."),
 ]
@@ -53,7 +51,7 @@ EXTRA_CSS = ".memo a{color:var(--pine);text-decoration:underline;text-underline-
 
 def block(i, d):
     q, paras, note, srcs = d
-    body = "".join("<p>%s</p>" % esc(p) for p in paras) + '<p class="memo"><b>알아두실 점</b> · %s</p>' % esc(note)
+    body = "".join("<p>%s</p>" % esc(p) for p in paras)
     if srcs:
         body += '<p class="memo">참고 자료 · ' + " / ".join('<a href="%s" target="_blank" rel="noopener nofollow">%s</a>' % (esc(u), esc(n)) for n, u in srcs) + "</p>"
     return ('<details class="qa" id="q%d"%s><summary><span class="q">Q</span>%s</summary><div class="a"><span class="aa">A</span><div>%s</div></div></details>'

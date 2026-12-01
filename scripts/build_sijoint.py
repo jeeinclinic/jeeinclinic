@@ -46,8 +46,6 @@ QA = [
 ]
 
 GENERAL = [
-    ("진료를 받으면 통증이 없어지나요?",
-     "원인과 상태에 따라 경과가 다르고 결과를 미리 약속드릴 수는 없습니다. 진찰 후 통증의 원인으로 보이는 부분과 진료 방향, 예상 치료 횟수와 비용을 설명드리고 경과를 보며 조정합니다."),
     ("진료 예약은 어떻게 하나요?",
      "전화, 카카오톡 문의, 네이버 예약으로 가능합니다. 진료시간은 평일 9시 30분~20시 30분, 토요일 9시~15시입니다."),
 ]
@@ -57,7 +55,7 @@ EXTRA_CSS = ".memo a{color:var(--pine);text-decoration:underline;text-underline-
 
 def block(i, d):
     q, paras, note, _ = d
-    body = "".join("<p>%s</p>" % esc(p) for p in paras) + '<p class="memo"><b>알아두실 점</b> · %s</p>' % esc(note)
+    body = "".join("<p>%s</p>" % esc(p) for p in paras)
     return ('<details class="qa" id="q%d"%s><summary><span class="q">Q</span>%s</summary><div class="a"><span class="aa">A</span><div>%s</div></div></details>'
             % (i + 1, " open" if i == 0 else "", esc(q), body))
 

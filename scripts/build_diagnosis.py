@@ -109,7 +109,6 @@ def overview_table():
 def device_block(i, dev):
     did, q, paras, note, srcs = dev
     body = "".join("<p>%s</p>" % esc(p) for p in paras)
-    body += '<p class="memo"><b>알아두실 점</b> · %s</p>' % esc(note)
     if srcs:
         body += '<p class="memo">근거 자료 · ' + " / ".join(
             '<a href="%s" target="_blank" rel="noopener nofollow">%s</a>' % (esc(u), esc(n)) for n, u in srcs) + "</p>"
