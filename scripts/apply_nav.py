@@ -137,7 +137,11 @@ CSS = """%s
     .gnb-sub li.gnb-all a{font-weight:800;color:#2B4232}
   }
 %s""" % (C_START, C_END)
-CSS = CSS.replace(C_END, CBAR_CSS + LANG_CSS + C_END)
+INDENT_CSS = """
+  /* 본문 문단 들여쓰기 */
+  .a p:not([class]),article>p:not([class]),article>p.lead,article .sec>p:not([class]),details>p:not([class]){text-indent:1em}
+"""
+CSS = CSS.replace(C_END, CBAR_CSS + LANG_CSS + INDENT_CSS + C_END)
 
 JS = """<script>(function(){var n=document.querySelector('.gnb');if(!n||n.getAttribute('data-js'))return;n.setAttribute('data-js','1');
 var b=n.querySelector('.gnb-burger'),h=document.documentElement;
