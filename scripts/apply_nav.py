@@ -11,6 +11,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 import sys
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
 from menu_config import MENU, UTIL, kid  # noqa: E402
+import site_state as ss  # noqa: E402
+import build_menu_pages as bmp  # noqa: E402
 
 N_START, N_END = "<!-- SITENAV:START -->", "<!-- SITENAV:END -->"
 C_START, C_END = "/* SITENAV:START */", "/* SITENAV:END */"
@@ -173,7 +175,7 @@ def page_url(rel):
 def nav_markup(url):
     path = url.split("#")[0]
     items = []
-    for group, kids in MENU:
+    for group, kids in PRUNED:
         kids = [kid(k) for k in kids]
         cur = " cur" if any(u == path or any(x[1] == path for x in s) for _, u, s in kids if not u.startswith("http")) else ""
         first = kids[0][1]
@@ -206,6 +208,24 @@ def nav_markup(url):
                 N_START, "".join(items), util, JS, N_END))
 
 
+PRUNED = []  # main() 이 공개 항목만 남긴 메뉴로 채운다
+
+SIB_RE = re.compile(r'(<div class="sib">)(.*?)(</div>)', re.S)
+A_HREF = re.compile(r'<a href="(/[^"#?]*)"([^>]*)>(.*?)</a>', re.S)
+A_PEND = re.compile(r'<a data-pending="([^"]*)"([^>]*?) hidden>(.*?)</a>', re.S)
+
+
+def sync_sib(s):
+    """'다른 안내' 칩: 아직 공개되지 않은 페이지는 숨기고(주소도 뺀다), 공개되면 다시 보이게 한다."""
+    def blk(m):
+        inner = A_HREF.sub(lambda a: a.group(0) if (ss.published(a.group(1)) or not ss.is_page_url(a.group(1)))
+                           else '<a data-pending="%s"%s hidden>%s</a>' % (a.group(1), a.group(2), a.group(3)), m.group(2))
+        inner = A_PEND.sub(lambda a: '<a href="%s"%s>%s</a>' % (a.group(1), a.group(2), a.group(3))
+                           if ss.published(a.group(1)) else a.group(0), inner)
+        return m.group(1) + inner + m.group(3)
+    return SIB_RE.sub(blk, s)
+
+
 def files():
     out = subprocess.run(["git", "ls-files", "*.html"], cwd=ROOT, capture_output=True, text=True).stdout.split()
     extra = [os.path.relpath(os.path.join(d, f), ROOT) for d, _, fs in os.walk(ROOT) if ".git" not in d for f in fs if f.endswith(".html")]
@@ -213,6 +233,9 @@ def files():
 
 
 def main():
+    global PRUNED
+    bmp.sync()
+    PRUNED = [(g, ss.to_tuples(n)) for g, n in ss.pruned_menu(MENU)]
     changed = 0
     for rel in files():
         path = os.path.join(ROOT, rel)
@@ -228,6 +251,7 @@ def main():
         if "</body>" in s:
             s = s.replace("</body>", CBAR + "\n" + LANG_JS + "\n</body>", 1)
         url = page_url(rel)
+        s = sync_sib(s)
         s = s.replace("</style>", CSS + "</style>", 1)
         s = s.replace("</header>", nav_markup(url) + "</header>", 1)
         if s != src:

@@ -1,15 +1,19 @@
 # -*- coding: utf-8 -*-
-"""menu_config.py 의 하위 메뉴 중 아직 페이지가 없는 것을 '준비 중' 안내 페이지로 만든다.
-- 이미 있는 페이지는 건드리지 않는다. (MENU-PLACEHOLDER 표시가 있는 파일만 다시 만든다)
-- 검색 제외(noindex), sitemap 제외.
+"""공개 상태에 맞춰 '목록 페이지'를 정리한다. (apply_nav.py 가 매번 먼저 실행한다)
+
+- 내용이 없는 페이지는 만들지 않는다. 예전에 만든 '준비 중' 페이지는 발견하는 대로 지운다.
+- 하위 항목이 하나라도 공개된 상위 항목은 자동 목록 페이지(MENU-HUB)를 만들어, 공개된 하위 항목만 보여 준다.
+- 하위 항목이 모두 사라지면 목록 페이지도 지운다. 내용 페이지는 절대 건드리지 않는다.
+- 목록 페이지는 검색 제외(noindex), sitemap 제외.
 """
-import html, os, sys
+import hashlib, html, os, re, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "scripts"))
-from menu_config import MENU, kid  # noqa: E402
+from menu_config import MENU  # noqa: E402
+import site_state as ss  # noqa: E402
 
-MARK = "<!-- MENU-PLACEHOLDER -->"
+MARK = ss.MARK_HUB
 
 TPL = """<!DOCTYPE html>
 <html lang="ko">
@@ -80,45 +84,52 @@ TPL = """<!DOCTYPE html>
 """
 
 
-def write(group, label, url, sibs):
-    if not url.startswith("/") or "#" in url or url.count("/") < 2:
-        return 0
-    path = os.path.join(ROOT, url.strip("/"), "index.html")
-    if os.path.exists(path):
-        if MARK not in open(path, encoding="utf-8").read():
-            return 0  # 실제 내용 페이지
-    elif url in ("/mission/", "/about/"):
-        return 0
-    sib = ""
-    if len(sibs) > 1:
-        sib = '  <h2>%s의 다른 안내</h2>\n  <div class="sib">%s</div>' % (
-            html.escape(group), "".join(
-                '<a href="%s"%s>%s</a>' % (u, ' aria-current="page"' if u == url else "", html.escape(l))
-                for l, u in sibs if not u.startswith("http")))
-    out = TPL % dict(mark=MARK, label=html.escape(label), url=url, group=html.escape(group), sib=sib)
-    os.makedirs(os.path.dirname(path), exist_ok=True)
-    open(path, "w", encoding="utf-8").write(out)
-    return 1
+def hub_page(label, url, trail, chips):
+    sib = '  <h2>%s 안내</h2>\n  <div class="sib">%s</div>' % (
+        html.escape(label), "".join('<a href="%s">%s</a>' % (u, html.escape(l)) for l, u in chips))
+    out = TPL % dict(mark=MARK, label=html.escape(label), url=url, group=html.escape(trail), sib=sib)
+    return re.sub(r'<div class="soon">.*?</div>',
+                  '<div class="soon"><strong>아래에서 해당하는 항목을 선택해 주세요.</strong><br>'
+                  '궁금하신 점은 전화나 카카오톡으로 편하게 문의해 주세요.</div>', out, count=1, flags=re.S)
 
 
-def walk(group, items):
-    """items = [(이름, 주소[, 하위목록])] — 몇 단계든 내려가며 준비 중 페이지를 만든다."""
-    made = 0
-    flat = [(x[0], x[1]) for x in items]
-    for x in items:
-        label, url = x[0], x[1]
-        subs = x[2] if len(x) > 2 else []
-        made += write(group, label, url, flat)
-        if subs:
-            made += walk(label, subs)
-    return made
+def sync(verbose=True):
+    """예전 준비 중 페이지·불필요한 목록 페이지 삭제, 필요한 목록 페이지 생성/갱신."""
+    need = ss.hubs(MENU)
+    removed = made = 0
+    for d, _, fs in os.walk(ROOT):
+        if ".git" in d.split(os.sep) or "index.html" not in fs:
+            continue
+        p = os.path.join(d, "index.html")
+        k = ss.read_marks(p)
+        if k == "content":
+            continue
+        url = "/" + os.path.relpath(d, ROOT).replace(os.sep, "/") + "/"
+        if k == "old" or (k == "hub" and url not in need):
+            os.remove(p)
+            removed += 1
+            try:
+                os.removedirs(d)  # 비면 폴더도 정리
+            except OSError:
+                pass
+    for url, (label, trail, chips) in sorted(need.items()):
+        p = ss.fpath(url)
+        if os.path.exists(p) and ss.read_marks(p) == "content":
+            continue
+        out = hub_page(label, url, trail, chips)
+        sig = "<!-- hub-sig:%s -->" % hashlib.md5(out.encode("utf-8")).hexdigest()[:12]
+        out = out.replace(MARK, MARK + "\n" + sig, 1)  # 내용이 같으면 다시 쓰지 않는다(메뉴 삽입과 무관하게 비교)
+        if not os.path.exists(p) or sig not in open(p, encoding="utf-8").read():
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            open(p, "w", encoding="utf-8").write(out)
+            made += 1
+    if verbose:
+        print("menu sync: 준비중 페이지 삭제 %d, 목록 페이지 생성/갱신 %d" % (removed, made))
+    return removed, made
 
 
 def main():
-    made = 0
-    for group, kids in MENU:
-        made += walk(group, [kid(k) if False else k for k in kids])
-    print("menu placeholder pages: %d" % made)
+    sync()
 
 
 if __name__ == "__main__":
