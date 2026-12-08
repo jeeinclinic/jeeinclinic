@@ -86,7 +86,12 @@
   .role{font-size:15px;color:var(--ink-soft);margin:0 0 34px}
 
   .doc2::after{content:"";display:block;clear:both}
-  .doc2 .photo{width:240px;max-width:100%}
+  #lee .photo,#kim .photo{width:240px;max-width:100%}
+  .team{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 10px;max-width:340px}
+  .tcard{display:flex;flex-direction:column;background:#FFFDF4;border:1px solid var(--line);border-radius:15px;overflow:hidden;text-decoration:none}
+  .tcard img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;background:var(--paper-deep)}
+  .tcard b{font-family:'Noto Serif KR',serif;font-size:17px;color:var(--pine-deep);padding:13px 15px 0}
+  .tcard span{font-size:12.5px;color:var(--ink-soft);padding:2px 15px 14px}
   .career-h{font-size:15px;margin:22px 0 4px;color:var(--pine-deep)}
   .photo{width:280px;max-width:45%;border-radius:16px;float:right;margin:0 0 18px 22px;box-shadow:0 8px 24px rgba(23,35,26,.12);display:block}
 
@@ -119,7 +124,8 @@
 
   @media (max-width:560px){
     .photo{float:none;margin:0 0 22px;width:100%;max-width:340px}
-    .doc2 .photo{width:240px;max-width:100%}
+    #lee .photo,#kim .photo{width:240px;max-width:100%}
+    .team{gap:10px}
     .fields{grid-template-columns:1fr}
   }
 
@@ -266,8 +272,16 @@ window.addEventListener('resize',function(){if(window.innerWidth>=1180)h.classLi
 <div class="wrap">
 <article>
 
-  <div class="eyebrow">원장 소개</div>
-  <h1>이은혜 대표원장</h1>
+  <div class="eyebrow">의료진 소개</div>
+  <h1>지인한의원 의료진</h1>
+
+  <div class="team">
+    <a class="tcard" href="#lee"><img src="/images/doctor-lee-card.webp" alt="지인한의원 이은혜 대표원장" width="336" height="420" loading="eager"><b>이은혜</b><span>대표원장 · 한의사</span></a>
+    <a class="tcard" href="#kim"><img src="/images/doctor-kim-card.webp" alt="지인한의원 김민주 진료원장" width="336" height="420" loading="eager"><b>김민주</b><span>진료원장 · 한의사</span></a>
+  </div>
+
+  <section class="doc2" id="lee">
+  <h2>이은혜 한의사</h2>
   <p class="role">한의사 · 지인한의원 대표원장</p>
 
   <img class="photo" src="/images/doctor-lee.webp" alt="지인한의원 이은혜 대표원장" width="361" height="260" loading="eager">
@@ -302,17 +316,10 @@ window.addEventListener('resize',function(){if(window.innerWidth>=1180)h.classLi
     <li><span class="y">—</span> 동의체형교정추나연구회</li>
   </ul>
 
-  <h2>주요 진료 분야</h2>
-  <div class="fields">
-    <div class="field" style="border:1.5px solid var(--seal)"><h3 style="color:var(--seal)">구안와사 · 삼차신경통</h3><p>안면 신경 질환 집중 진료 — <a href="/facial-palsy/" style="font-weight:700">구안와사 안내</a> · <a href="/facial-palsy/warning-signs/" style="font-weight:700">전조증상</a></p></div>
-    <div class="field"><h3>소아 · 성장</h3><p>식욕부진, 성장, 감기·비염·아토피 — 아이의 기초 체력을 살핍니다.</p></div>
-    <div class="field"><h3>수험생 관리</h3><p>총명탕, 수험 기간 체력·집중력·수면 관리.</p></div>
-    <div class="field"><h3>여성질환</h3><p>월경통, 갱년기, 임신·산후조리, 난임.</p></div>
-    <div class="field"><h3>통증 · 교통사고</h3><p>급만성 통증, 디스크, 교통사고 후유증(자동차보험).</p></div>
-  </div>
+  </section>
 
   <section class="doc2" id="kim">
-  <h2>김민주 진료원장</h2>
+  <h2>김민주 한의사</h2>
   <p class="role">한의사 · 지인한의원 진료원장</p>
 
   <img class="photo" src="/images/doctor-kim.webp" alt="지인한의원 김민주 진료원장" width="640" height="829" loading="lazy">
@@ -340,6 +347,15 @@ window.addEventListener('resize',function(){if(window.innerWidth>=1180)h.classLi
     <li><span class="y">—</span> 동서비교한의학회</li>
   </ul>
   </section>
+
+  <h2>주요 진료 분야</h2>
+  <div class="fields">
+    <div class="field" style="border:1.5px solid var(--seal)"><h3 style="color:var(--seal)">구안와사 · 삼차신경통</h3><p>안면 신경 질환 집중 진료 — <a href="/facial-palsy/" style="font-weight:700">구안와사 안내</a> · <a href="/facial-palsy/warning-signs/" style="font-weight:700">전조증상</a></p></div>
+    <div class="field"><h3>소아 · 성장</h3><p>식욕부진, 성장, 감기·비염·아토피 — 아이의 기초 체력을 살핍니다.</p></div>
+    <div class="field"><h3>수험생 관리</h3><p>총명탕, 수험 기간 체력·집중력·수면 관리.</p></div>
+    <div class="field"><h3>여성질환</h3><p>월경통, 갱년기, 임신·산후조리, 난임.</p></div>
+    <div class="field"><h3>통증 · 교통사고</h3><p>급만성 통증, 디스크, 교통사고 후유증(자동차보험).</p></div>
+  </div>
 
   <div class="cta-box">
     <h3>진료 예약 · 상담</h3>
