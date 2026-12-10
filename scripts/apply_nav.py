@@ -41,6 +41,10 @@ LANG_CSS = """
   .skiptranslate iframe.goog-te-banner-frame,.goog-te-banner-frame,#goog-gt-tt,.goog-te-balloon-frame{display:none!important}
   .goog-text-highlight{background:none!important;box-shadow:none!important}
 """
+G_START, G_END = "<!-- GTAG:START -->", "<!-- GTAG:END -->"
+GTAG_ID = "GTM-NVG6XMQ7"  # Google 태그(분석) 컨테이너 ID, 2026-12-10 원셈 제공
+GTAG = (G_START + '<script async src="https://www.googletagmanager.com/gtm.js?id=%s"></script>'
+        '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>' % GTAG_ID + G_END)
 B_START, B_END = "<!-- CBAR:START -->", "<!-- CBAR:END -->"
 BOOKING_URL = "https://booking.naver.com/booking/13/bizes/185044"
 KAKAO_URL = "https://pf.kakao.com/_xmxhmpxj/chat"
@@ -240,6 +244,11 @@ def main():
     for rel in files():
         path = os.path.join(ROOT, rel)
         src = open(path, encoding="utf-8").read()
+        g = re.sub(re.escape(G_START) + r".*?" + re.escape(G_END) + r"\n?", "", src, flags=re.S)
+        g = re.sub(r"(<head[^>]*>)", lambda m: m.group(1) + "\n" + GTAG, g, count=1)
+        if g != src:
+            open(path, "w", encoding="utf-8").write(g)
+            src = g
         if "</header>" not in src or "</style>" not in src:
             continue
         s = re.sub(re.escape(N_START) + r".*?" + re.escape(N_END) + r"\n?", "", src, flags=re.S)
