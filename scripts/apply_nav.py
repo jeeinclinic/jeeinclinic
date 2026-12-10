@@ -42,9 +42,14 @@ LANG_CSS = """
   .goog-text-highlight{background:none!important;box-shadow:none!important}
 """
 G_START, G_END = "<!-- GTAG:START -->", "<!-- GTAG:END -->"
+CLARITY_ID = "zqu6tlerst"  # Microsoft Clarity 프로젝트 ID, 2026-12-10 원셈 제공 (수동 설치)
+CLARITY = ('<script>(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};'
+           't=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;'
+           'y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script","%s");</script>' % CLARITY_ID)
 GTAG_ID = "GTM-NVG6XMQ7"  # Google 태그(분석) 컨테이너 ID, 2026-12-10 원셈 제공
 GTAG = (G_START + '<script async src="https://www.googletagmanager.com/gtm.js?id=%s"></script>'
-        '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>' % GTAG_ID + G_END)
+        '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>' % GTAG_ID
+        + CLARITY + G_END)
 B_START, B_END = "<!-- CBAR:START -->", "<!-- CBAR:END -->"
 BOOKING_URL = "https://booking.naver.com/booking/13/bizes/185044"
 KAKAO_URL = "https://pf.kakao.com/_xmxhmpxj/chat"
