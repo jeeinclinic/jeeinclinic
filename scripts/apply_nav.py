@@ -50,6 +50,9 @@ GTAG_ID = "GTM-NVG6XMQ7"  # Google 태그(분석) 컨테이너 ID, 2026-12-10 �
 GTAG = (G_START + '<script async src="https://www.googletagmanager.com/gtm.js?id=%s"></script>'
         '<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());</script>' % GTAG_ID
         + CLARITY + G_END)
+P_START, P_END = "<!-- PP:START -->", "<!-- PP:END -->"
+PP = P_START + '<p class="pp"><a href="/privacy/">개인정보처리방침</a></p>' + P_END
+PP_CSS = ".pp{margin:10px 0 0;text-align:center;font-size:11.5px}.pp a{color:#8a8a82;text-decoration:underline;text-underline-offset:2px}footer .pp a{color:inherit;opacity:.65}\n"
 B_START, B_END = "<!-- CBAR:START -->", "<!-- CBAR:END -->"
 BOOKING_URL = "https://booking.naver.com/booking/13/bizes/185044"
 KAKAO_URL = "https://pf.kakao.com/_xmxhmpxj/chat"
@@ -251,6 +254,15 @@ def main():
         src = open(path, encoding="utf-8").read()
         g = re.sub(re.escape(G_START) + r".*?" + re.escape(G_END) + r"\n?", "", src, flags=re.S)
         g = re.sub(r"(<head[^>]*>)", lambda m: m.group(1) + "\n" + GTAG, g, count=1)
+        g = re.sub(re.escape(P_START) + r".*?" + re.escape(P_END) + r"\n?", "", g, flags=re.S)
+        if "</footer>" in g:
+            g = g.replace("</footer>", PP + "\n</footer>", 1)
+        elif "<!-- CBAR:START -->" in g:
+            g = g.replace("<!-- CBAR:START -->", '<div class="ppw" style="padding:6px 0 90px">' + PP + "</div>\n<!-- CBAR:START -->", 1)
+        elif "</body>" in g:
+            g = g.replace("</body>", '<div class="ppw" style="padding:6px 0 90px">' + PP + "</div>\n</body>", 1)
+        if "</style>" in g and ".pp{margin" not in g:
+            g = g.replace("</style>", "  " + PP_CSS + "</style>", 1)
         if g != src:
             open(path, "w", encoding="utf-8").write(g)
             src = g
