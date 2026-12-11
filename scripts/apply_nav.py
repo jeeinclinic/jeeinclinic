@@ -254,6 +254,8 @@ def main():
         src = open(path, encoding="utf-8").read()
         g = re.sub(re.escape(G_START) + r".*?" + re.escape(G_END) + r"\n?", "", src, flags=re.S)
         g = re.sub(r"(<head[^>]*>)", lambda m: m.group(1) + "\n" + GTAG, g, count=1)
+        g = re.sub(r'(?:<div class="ppw" style="padding:6px 0 90px"></div>\n)+', "", g)
+        g = re.sub(r'<div class="ppw" style="padding:6px 0 90px">' + re.escape(P_START) + r".*?" + re.escape(P_END) + r"</div>\n?", "", g, flags=re.S)
         g = re.sub(re.escape(P_START) + r".*?" + re.escape(P_END) + r"\n?", "", g, flags=re.S)
         if "</footer>" in g:
             g = g.replace("</footer>", PP + "\n</footer>", 1)
