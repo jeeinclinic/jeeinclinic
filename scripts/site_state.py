@@ -63,7 +63,7 @@ def prune(items):
     out = []
     for x in items:
         label, url, subs = _norm(x)
-        subs2 = [n for n in prune(subs) if n["url"] != url]  # 자기 자신을 가리키는 하위 항목은 뺀다
+        subs2 = [n for n in prune(subs) if not (n["url"] == url and n["label"] == label)]  # 이름·주소가 모두 같은 하위 항목만 뺀다(주소만 같고 이름이 다르면 유지)
         content = kind(url) in ("ext", "content")
         if content or subs2:
             out.append(dict(label=label, url=url, subs=subs2, content=content))
