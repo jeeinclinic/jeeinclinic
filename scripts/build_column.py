@@ -53,22 +53,23 @@ def build(c):
     faq = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": d["q"], "acceptedAnswer": {"@type": "Answer", "text": a_text(d["paras"], d.get("bullets", []), d.get("steps", [])) + (" " + " ".join(d["after"]) if d.get("after") else "")}} for d in qas]}
     mwp = {"@context": "https://schema.org", "@type": "MedicalWebPage", "@id": url + "#webpage", "url": url,
-           "name": c["h1_plain"], "inLanguage": "ko", "datePublished": c["date"], "dateModified": c["date"], "lastReviewed": c["date"],
+           "name": c["h1_plain"], "inLanguage": "ko", "datePublished": c["date"], "dateModified": c.get("reviewed", c["date"]), "lastReviewed": c.get("reviewed", c["date"]),
            "author": {"@id": SITE + "/about/#doctor"}, "reviewedBy": {"@id": SITE + "/about/#doctor"},
            "publisher": {"@id": SITE + "/#clinic"}, "isPartOf": {"@id": SITE + "/#website"},
            "about": c["about"],
            "citation": [{"@type": "ScholarlyArticle", "name": r["name"], "author": r["author"], "isPartOf": r["journal"],
-                         "datePublished": r["year"], "sameAs": "https://doi.org/" + r["doi"]} for r in c["refs"]]}
+                         "datePublished": r["year"], "sameAs": ("https://doi.org/" + r["doi"]) if r.get("doi") else r["url"]} for r in c["refs"]]}
     qa = "\n  ".join(qa_html(i, d) for i, d in enumerate(qas))
     fig = c.get("fig")
     figh = ('<figure class="fig"><img src="%s" alt="%s" width="900" height="600" loading="lazy"><figcaption>※ 이해를 돕기 위한 일러스트입니다.</figcaption></figure>' % (fig[0], esc(fig[1]))) if fig else ""
-    refs = "".join('<li>%s <a href="https://doi.org/%s" target="_blank" rel="noopener nofollow">원문</a></li>' % (esc(r["vancouver"]), r["doi"]) for r in c["refs"])
+    pqh = ('<div class="sec lead-q"><p style="margin:0 0 10px;font-size:14px;color:var(--ink-soft)">환자분 질문</p><p style="margin:0;font-weight:700">%s</p></div>\n  ' % esc(c["patient_q"])) if c.get("patient_q") else ""
+    refs = "".join('<li>%s <a href="%s" target="_blank" rel="noopener nofollow">원문</a></li>' % (esc(r["vancouver"]), ("https://doi.org/" + r["doi"]) if r.get("doi") else r["url"]) for r in c["refs"])
     summ = "".join("<li>%s</li>" % esc(s) for s in c["summary5"])
     art = """<article>
   <div class="eyebrow"><a href="/columns/">원장 칼럼</a> › %s</div>
   <h1>%s</h1>
   <p class="byline">글·감수 <strong><a href="/about/" style="color:inherit">이은혜</a></strong> 한의사 (지인한의원 대표원장) · 작성일 %s · 최종 검토일 %s</p>
-  %s
+  %s%s
   <p class="lead concl">%s</p>
   <h2 class="h2b" style="margin-top:30px">세부 내용 Q&amp;A</h2>
   %s
@@ -85,7 +86,7 @@ def build(c):
     <a class="c-naver" href="https://booking.naver.com/booking/13/bizes/185044" target="_blank" rel="noopener">네이버 예약</a>
   </div>
   <p class="sub" style="margin-top:14px"><a href="/columns/" style="font-weight:700">다른 원장 칼럼 보기 →</a></p>
-</article>""" % (esc(c["crumb"]), c["h1_html"], c["date"], c["date"], figh, esc(c["lead"]), qa, summ, esc(c["indiv"]),
+</article>""" % (esc(c["crumb"]), c["h1_html"], c["date"], c.get("reviewed", c["date"]), pqh, figh, esc(c["lead"]), qa, summ, esc(c["indiv"]),
                  esc(c["refs_note"]), refs)
     rest = src[he + len("</head>"):]
     a0, a1 = rest.index("<article>"), rest.index("</article>") + len("</article>")
