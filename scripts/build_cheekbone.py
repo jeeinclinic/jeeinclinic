@@ -144,6 +144,7 @@ def build():
   <div class="eyebrow">안면부질환 · 광대통증</div>
   <h1>광대뼈 주변이 아파요,<br><em style="font-style:normal;color:var(--seal)">어디가 문제일까요?</em></h1>
   <p class="lead concl">%s</p>
+  <figure class="fig" style="margin:0 0 18px"><img src="/images/cheekbone-pain-illustration.webp" alt="광대뼈 주변 통증을 표현한 일러스트. 한쪽 뺨을 손으로 감싼 사람의 광대 부위에 통증 표시가 있고, 오른쪽 원 안에 두개골에서 광대뼈의 위치가 표시되어 있다." width="1200" height="800" loading="lazy" style="width:100%%;height:auto;border-radius:14px;display:block"><figcaption style="font-size:12.5px;color:var(--ink-soft);margin-top:6px;text-align:center">※ 이해를 돕기 위한 일러스트입니다.</figcaption></figure>
   <h2 class="h2b" style="margin-top:26px">진료의 기본 원칙</h2>
   <div class="pledge">%s</div>
   <h2 class="h2b" style="margin-top:30px">광대통증 Q&amp;A</h2>
