@@ -61,7 +61,7 @@ def build(c):
                          "datePublished": r["year"], "sameAs": ("https://doi.org/" + r["doi"]) if r.get("doi") else r["url"]} for r in c["refs"]]}
     qa = "\n  ".join(qa_html(i, d) for i, d in enumerate(qas))
     fig = c.get("fig")
-    figh = ('<figure class="fig"><img src="%s" alt="%s" width="900" height="600" loading="lazy"><figcaption>※ 이해를 돕기 위한 일러스트입니다.</figcaption></figure>' % (fig[0], esc(fig[1]))) if fig else ""
+    figh = ('<figure class="fig"><img src="%s" alt="%s" width="%s" height="%s" loading="lazy"><figcaption>%s</figcaption></figure>' % (fig[0], esc(fig[1]), fig[2] if len(fig) > 2 else 900, fig[3] if len(fig) > 3 else 600, esc(fig[4]) if len(fig) > 4 else "※ 이해를 돕기 위한 일러스트입니다.")) if fig else ""
     pqh = ('<div class="sec lead-q"><p style="margin:0 0 10px;font-size:14px;color:var(--ink-soft)">환자분 질문</p><p style="margin:0;font-weight:700">%s</p></div>\n  ' % esc(c["patient_q"])) if c.get("patient_q") else ""
     refs = "".join('<li>%s <a href="%s" target="_blank" rel="noopener nofollow">원문</a></li>' % (esc(r["vancouver"]), ("https://doi.org/" + r["doi"]) if r.get("doi") else r["url"]) for r in c["refs"])
     summ = "".join("<li>%s</li>" % esc(s) for s in c["summary5"])
