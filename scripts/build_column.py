@@ -32,6 +32,9 @@ def qa_html(i, d):
         body += gtable(*t)
     if d.get("after"):
         body += "".join("<p>%s</p>" % esc(p) for p in d["after"])
+    if d.get("fig"):
+        f = d["fig"]
+        body += '<figure class="fig"><img src="%s" alt="%s" width="%s" height="%s" loading="lazy"><figcaption>%s</figcaption></figure>' % (f[0], esc(f[1]), f[2], f[3], esc(f[4]))
     if d.get("srcs"):
         body += '<p class="memo">참고 자료 · ' + " / ".join('<a href="%s" target="_blank" rel="noopener nofollow">%s</a>' % (esc(u), esc(n)) for n, u in d["srcs"]) + "</p>"
     return ('<details class="qa" id="q%d"%s><summary><span class="q">Q</span>%s</summary><div class="a"><span class="aa">A</span><div>%s</div></div></details>'
