@@ -6,13 +6,13 @@
  },
  "women": {
   "name": "여성질환 · 갱년기 · 난임",
-  "count": 15,
-  "lastmod": "2026-12-18"
+  "count": 16,
+  "lastmod": "2026-12-19"
  },
  "postpartum": {
   "name": "산후 회복 · 산후풍",
-  "count": 5,
-  "lastmod": "2026-10-02"
+  "count": 6,
+  "lastmod": "2026-12-19"
  },
  "car-accident": {
   "name": "교통사고 후유증",
@@ -21,8 +21,8 @@
  },
  "pain": {
   "name": "통증 · 척추관절",
-  "count": 24,
-  "lastmod": "2026-12-16"
+  "count": 25,
+  "lastmod": "2026-12-19"
  },
  "digestion": {
   "name": "소화기",
