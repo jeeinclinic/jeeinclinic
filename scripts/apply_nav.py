@@ -286,6 +286,8 @@ def main():
             open(path, "w", encoding="utf-8").write(s)
             changed += 1
     print("sitenav applied: %d files changed" % changed)
+    import apply_meta
+    apply_meta.main()
 
 
 if __name__ == "__main__":
