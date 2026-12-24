@@ -40,6 +40,12 @@ def main():
         if not title_m:
             continue
         title = title_m.group(1).strip()
+        # 생성기가 주차장 안내 템플릿에서 복사해 온 OG 제목·설명은 페이지 자신의 값으로 교체
+        if rel != "clinic/parking/index.html" and 'property="og:title" content="주차장 안내' in s:
+            s = re.sub(r'<meta property="og:title" content="[^"]*">', lambda m: '<meta property="og:title" content="%s">' % title, s, count=1)
+            dm0 = re.search(r'<meta name="description" content="(.*?)"', s, flags=re.S)
+            if dm0:
+                s = re.sub(r'<meta property="og:description" content="[^"]*">', lambda m: '<meta property="og:description" content="%s">' % dm0.group(1), s, count=1)
         add = []
         # description
         dm = re.search(r'<meta name="description" content="(.*?)"', s, flags=re.S)
@@ -68,6 +74,9 @@ def main():
         if 'name="twitter:image"' not in s: og.append('<meta name="twitter:image" content="%s">' % OG_IMG)
         add += og
         if not add:
+            if s != src:
+                open(path, "w", encoding="utf-8").write(s)
+                changed += 1
             continue
         block = "\n".join(add) + "\n"
         # description·canonical 은 <title> 바로 뒤에, OG 는 canonical 뒤(없으면 title 뒤)에 넣되 한 번에 삽입
