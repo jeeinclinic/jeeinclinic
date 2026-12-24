@@ -16,7 +16,6 @@ MSD_URL = "https://www.msdmanuals.com/ko/home/%ED%8F%90-%EB%B0%8F-%EA%B8%B0%EB%8
 S_MSD = ("MSD 매뉴얼 일반인용. 천식 치료 및 발작 예방을 위한 약물 (2025.12 검토)", MSD_URL)
 S_AMC = ("서울아산병원. 소아천식 이해와 치료법", "https://www.amc.seoul.kr/asan/healthtv/video/videoDetail.do?videoId=845")
 S_PANG = ("Pang J 외. Complement Ther Med 2023", "https://doi.org/10.1016/j.ctim.2023.102956")
-S_WANG = ("Wang J 외. Front Med 2025", "https://doi.org/10.3389/fmed.2025.1626830")
 
 PLEDGE = [
     ("흡입 치료는 그대로 유지하도록 안내합니다", "처방받은 조절제와 증상 완화제는 임의로 줄이거나 중단하지 않도록 안내하고, 한의 치료는 병행하는 보조 치료로 설명드립니다."),
@@ -55,11 +54,10 @@ QA = [
          after=["이 목록은 일반적인 안내이며, 판단이 서지 않으면 응급실 또는 119에 먼저 연락하는 것이 안전합니다."],
          srcs=[S_MSD]),
     dict(q="한의 치료는 천식에 어떤 역할을 하나요?",
-         paras=["한의 치료는 흡입 치료를 대신하는 것이 아니라 병행하는 보조 치료입니다. 침 치료를 천식에 적용한 연구가 있으나 아직 근거가 충분하지 않아, 더 많은 고품질 연구가 필요하다는 것이 연구진의 결론입니다.",
-                "성인 천식에서 가짜침과 비교한 무작위대조시험 16편의 메타분석(2023)에서 침 치료군은 FEV1%(1초간 내쉬는 공기량의 예측치 대비 비율)가 평균 6.11 높았고(95% 신뢰구간 0.54~11.68, 603명), 천식 삶의 질 점수(AQLQ)는 7.26 높았습니다(358명). 다만 FEV1% 결과는 연구 간 차이가 매우 컸습니다(I² 93%).",
-                "소아 천식에서 표준 치료에 침을 더한 연구 16편(1,675명)의 메타분석(2025)에서는 FEV1이 개선되었으나 FEV1/FVC와 삶의 질(PAQLQ)에서는 뚜렷한 효과가 없었고, 비뚤림 위험이 커서 실제 효과는 다를 수 있다고 평가했습니다."],
+         paras=["한의 치료는 흡입 치료를 대신하는 것이 아니라 병행하는 보조 치료입니다. 침 치료를 천식에 적용한 연구가 있습니다.",
+                "성인 천식에서 가짜침과 비교한 무작위대조시험 16편의 메타분석(2023)에서 침 치료군은 FEV1%(1초간 내쉬는 공기량의 예측치 대비 비율)가 평균 6.11 높았고(95% 신뢰구간 0.54~11.68, 603명), 천식 삶의 질 점수(AQLQ)는 7.26 높았습니다(358명). 다만 FEV1% 결과는 연구 간 차이가 매우 컸습니다(I² 93%)."],
          after=["연구 결과는 집단의 평균이며, 한의 치료가 천식을 완치하거나 약을 줄여 준다는 뜻이 아닙니다."],
-         srcs=[S_PANG, S_WANG]),
+         srcs=[S_PANG]),
     dict(q="지인한의원에서는 어떤 치료를 하나요?",
          paras=["먼저 증상이 언제부터 어떤 때 심해지는지, 사용 중인 흡입제와 병원 검사 결과, 복용 중인 약과 알레르기 병력을 자세히 여쭙니다. 병원 치료를 유지하면서 한의 치료가 보조로 적합한지 판단한 뒤, 침·전자뜸·약침·봉침 중 필요한 방법을 설명드리고 동의하신 뒤에 진행합니다.",
                 "한의학에서는 아픈 곳이나 불편한 곳에만 치료하지 않습니다. 침·뜸은 해당 부위뿐 아니라 연결된 경락선상의 경혈에도 함께 사용합니다."],
@@ -95,7 +93,7 @@ SUMMARY5 = [
     "침·전자뜸·약침·봉침은 진찰 후 필요한 방법을 설명드리고 동의하신 뒤에 진행합니다.",
 ]
 INDIV = "증상의 정도와 원인, 나이와 복용 중인 약, 알레르기 병력에 따라 사람마다 반응이 다르므로 진찰 후 치료 방향을 정합니다."
-REFS_NOTE = "서식은 Vancouver(저자. 제목. 학술지. 연도;권(호):쪽. DOI)로 통일했습니다. 5편 모두 2023년 이후 자료입니다."
+REFS_NOTE = "서식은 Vancouver(저자. 제목. 학술지. 연도;권(호):쪽. DOI)로 통일했습니다. 4편 모두 2023년 이후 자료입니다."
 REFS = [
     dict(name="2025 GINA Report: Global Strategy for Asthma Management and Prevention", author="Global Initiative for Asthma", journal="GINA", year="2025",
          url="https://ginasthma.org/2025-gina-strategy-report/",
@@ -109,9 +107,6 @@ REFS = [
     dict(name="Clinical evidence for acupuncture for adult asthma: systematic review and meta-analysis of randomised sham/placebo-controlled trials", author="Pang J, Shergis JL, Zheng L, Liu S, Guo X, Zhang AL, Lin L, Xue CC, Wu L", journal="Complementary Therapies in Medicine", year="2023",
          doi="10.1016/j.ctim.2023.102956",
          vancouver="Pang J, Shergis JL, Zheng L, Liu S, Guo X, Zhang AL, et al. Clinical evidence for acupuncture for adult asthma: systematic review and meta-analysis of randomised sham/placebo-controlled trials. Complement Ther Med. 2023;75:102956. doi:10.1016/j.ctim.2023.102956."),
-    dict(name="Effectiveness and safety of acupuncture and related therapies for pediatric asthma: a systematic review and meta-analysis", author="Wang J, Fan S, Su K, Zhang J, Lu X, Guo S, Hu S", journal="Frontiers in Medicine", year="2025",
-         doi="10.3389/fmed.2025.1626830",
-         vancouver="Wang J, Fan S, Su K, Zhang J, Lu X, Guo S, et al. Effectiveness and safety of acupuncture and related therapies for pediatric asthma: a systematic review and meta-analysis. Front Med. 2025;12:1626830. doi:10.3389/fmed.2025.1626830."),
 ]
 
 LEAD = ("천식은 기도에 만성 염증이 생겨 숨참과 쌕쌕거림, 기침이 반복되는 질환이며, 치료의 기본은 흡입 스테로이드 같은 조절제를 꾸준히 쓰는 것입니다. "

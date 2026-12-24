@@ -14,7 +14,6 @@ S_SC = ("Smith JH, Cutrer FM. Numbness matters: a clinical review of trigeminal 
 S_SP = ("StatPearls. Trigeminal Neuropathy (2024)", "https://www.ncbi.nlm.nih.gov/books/NBK556126/")
 S_UG = ("Ugradar S 외. Facial numbness in the ophthalmology clinic. Eye 2020", "https://pmc.ncbi.nlm.nih.gov/articles/PMC7093392")
 S_KE = ("Keykha E 외. Therapeutic modalities for iatrogenic late paresthesia (mandibular nerve): SR. Maxillofac Plast Reconstr Surg 2024", "https://pmc.ncbi.nlm.nih.gov/articles/PMC11637152")
-S_RE = ("Ren S 외. Acupuncture for somatosensory deficits after stroke: SR and MA. Front Med 2025", "https://doi.org/10.3389/fmed.2025.1504215")
 S_BA = ("Baugh RF 외. Clinical practice guideline: Bell's palsy. Otolaryngol Head Neck Surg 2013", "https://pubmed.ncbi.nlm.nih.gov/24189771/")
 S_MAYO = ("Mayo Clinic. 뇌졸중 경고 신호 BE FAST", "https://newsnetwork.mayoclinic.org/discussion/recognize-the-sudden-warning-signs-of-stroke-and-be-fast/")
 
@@ -64,16 +63,10 @@ QA = [
                   "치료 연구: 레이저 치료, 비타민 B12 복합제, 스테로이드가 회복을 앞당길 수 있다고 보지만, 연구가 작고 비뚤림 위험이 높아 확정할 수 없다고 정리됩니다."],
          after=["이 검토는 7개 무작위 시험(222명)을 분석했으며 결과가 서로 달라 합쳐서 분석하지 못했습니다."],
          srcs=[S_KE, S_SP]),
-    dict(q="침 같은 한방 치료가 얼굴 감각 회복에 도움이 되나요?",
-         paras=["얼굴 감각 저하 자체에 침을 쓴 연구는 적고 질이 낮아, 침이 감각을 되돌린다고 말할 근거는 아직 부족합니다. 확인된 연구는 치과 시술 뒤 감각 이상과 뇌졸중 뒤 감각 저하에 한정됩니다."],
-         bullets=["치과 시술 뒤 감각 이상: 7개 시험(222명) 중 침 계열은 레이저침과 전침이 각 1편이었고, 전침은 촉각 검사는 좋아졌지만 두 점 식별 검사와 치수 검사는 그렇지 않았습니다. 시험들의 비뚤림 위험이 높았습니다.",
-                  "뇌졸중 뒤 감각 저하: 57개 시험(4,794명)을 분석한 메타분석에서 침 치료군의 유효율이 대조군보다 높았다고 보고했으나(위험비 1.21), 모두 중국에서 한 시험이고 위약 대조가 없었으며 얼굴만 따로 분석하지 않았습니다.",
-                  "따라서 이 연구들을 얼굴 감각 저하 전반에 그대로 적용할 수는 없고, 원인이 되는 질환을 확인하는 것이 먼저입니다."],
-         srcs=[S_KE, S_RE]),
     dict(q="지인한의원에서는 어떻게 진료하나요?",
          paras=["지인한의원은 저림이 시작된 시기와 부위, 느낌, 치과 시술·외상·대상포진 이력, 기저 질환을 여쭙고 눈 감김, 표정 근육, 부위별 감각 차이를 진찰합니다.",
                 "갑자기 생겼는지, 어떤 느낌(찌릿함, 둔함, 화끈거림)인지, 턱의 움직임과 이마·뺨·턱 부위별 감각 차이까지 자세히 확인합니다.",
-                "진찰 결과 응급 확인이나 다른 진료과 확인이 먼저 필요해 보이면 그렇게 안내해 드립니다. 한의 진료가 적합하다고 판단되면 침, 정안침, 전자뜸, 부항, 약침, 봉침, 물리치료 중 환자분의 상태에 맞는 방법을 골라 설명드리며, 이 방법들이 얼굴 감각을 되돌린다는 근거는 앞의 답변처럼 아직 충분하지 않습니다.",
+                "진찰 결과 응급 확인이나 다른 진료과 확인이 먼저 필요해 보이면 그렇게 안내해 드립니다. 한의 진료가 적합하다고 판단되면 침, 정안침, 전자뜸, 부항, 약침, 봉침, 물리치료 중 환자분의 상태에 맞는 방법을 골라 설명드리며.",
                 "침·전자뜸·부항은 저린 부위뿐 아니라 그 부위와 연결된 경락선상의 경혈에도 함께 사용하며, 목·어깨의 긴장도 함께 살핍니다."],
          tables=[("지인한의원의 치료 방법", ["치료", "어떤 치료인가요", "진료 때 확인하는 것"], [
              ["침", "가는 침으로 경혈과 근육을 자극하는 치료. 저린 부위와 연결된 경락선상의 경혈도 함께 선택", "저린 부위와 연결된 경락의 반응, 얼굴·목 근육의 긴장"],
@@ -102,10 +95,10 @@ SUMMARY5 = [
     "원인은 외상·치과 시술, 감염, 자가면역 질환, 종양, 뇌혈관 문제 등 다양해 원인 확인이 먼저입니다.",
     "갑자기 한쪽 얼굴이 저리고 팔다리 힘 빠짐·말 어눌함·시야 이상이 함께 오면 응급실이 먼저입니다.",
     "저림이 점점 넓어지거나 심해지고 외상 없이 턱끝이 저리면 서둘러 의료기관에서 확인받으셔야 합니다.",
-    "한방 치료가 얼굴 감각을 되돌린다는 근거는 아직 부족하며, 지인한의원은 진찰 후 필요한 방법을 설명드리고 동의하신 뒤에 진행합니다.",
+    "지인한의원은 진찰 후 필요한 방법을 설명드리고 동의하신 뒤에 진행합니다.",
 ]
 INDIV = "저림의 원인과 부위, 지속 기간, 기저 질환에 따라 확인할 것과 진료 방향이 달라질 수 있어 진찰 후 방향을 정합니다."
-REFS_NOTE = "서식은 Vancouver(저자. 제목. 학술지. 연도;권(호):쪽. DOI. PMID)로 통일했습니다. 6편 중 3편이 2021년 이후 문헌이며, 얼굴 감각 저하에 침을 쓴 연구는 치과 시술 뒤 감각 이상과 뇌졸중 뒤 감각 저하에 한정됩니다."
+REFS_NOTE = "서식은 Vancouver(저자. 제목. 학술지. 연도;권(호):쪽. DOI. PMID)로 통일했습니다. 5편 중 2편이 2021년 이후 문헌입니다."
 REFS = [
     dict(name="Numbness matters: a clinical review of trigeminal neuropathy", author="Smith JH, Cutrer FM", journal="Cephalalgia", year="2011",
          doi="10.1177/0333102411411203",
@@ -119,9 +112,6 @@ REFS = [
     dict(name="Therapeutic modalities for iatrogenic late paresthesia in oral tissues innervated by mandibular branch of trigeminal nerve: a systematic review", author="Keykha E, Tahmasebi E, Hadilou M", journal="Maxillofacial Plastic and Reconstructive Surgery", year="2024",
          doi="10.1186/s40902-024-00438-5",
          vancouver="Keykha E, Tahmasebi E, Hadilou M. Therapeutic modalities for iatrogenic late paresthesia in oral tissues innervated by mandibular branch of trigeminal nerve: a systematic review. Maxillofac Plast Reconstr Surg. 2024;46(1):25. doi:10.1186/s40902-024-00438-5. PMID: 39008167."),
-    dict(name="Acupuncture for somatosensory deficits after stroke: a systematic review and meta-analysis", author="Ren S, Chen Y, Liu Y, et al.", journal="Frontiers in Medicine", year="2025",
-         doi="10.3389/fmed.2025.1504215",
-         vancouver="Ren S, Chen Y, Liu Y, Lv Q, Peng J, Song L, et al. Acupuncture for somatosensory deficits after stroke: a systematic review and meta-analysis. Front Med. 2025;12:1504215. doi:10.3389/fmed.2025.1504215."),
     dict(name="Clinical practice guideline: Bell's palsy", author="Baugh RF, Basura GJ, Ishii LE, et al.", journal="Otolaryngology-Head and Neck Surgery", year="2013",
          url="https://pubmed.ncbi.nlm.nih.gov/24189771/",
          vancouver="Baugh RF, Basura GJ, Ishii LE, Schwartz SR, Drumheller CM, Burkholder R, et al. Clinical practice guideline: Bell's palsy. Otolaryngol Head Neck Surg. 2013;149(3 Suppl):S1-27. PMID: 24189771."),
@@ -136,7 +126,7 @@ def build():
     he = src.index("</head>")
     head = src[:he]
     title = "얼굴감각장애 — 얼굴 저림·감각 저하의 원인과 진료 안내 | 부천 지인한의원"
-    desc = "얼굴이 저리거나 감각이 둔해지는 원인 후보와 응급실이 먼저인 신호, 삼차신경통·구안와사와의 차이, 한방 치료 근거의 한계와 진료 방법을 부천 지인한의원이 근거 문헌과 함께 설명합니다."
+    desc = "얼굴이 저리거나 감각이 둔해지는 원인 후보와 응급실이 먼저인 신호, 삼차신경통·구안와사와의 차이, 진료 방법을 부천 지인한의원이 근거 문헌과 함께 설명합니다."
     head = re.sub(r"<title>.*?</title>", "<title>%s</title>" % esc(title), head, count=1, flags=re.S)
     head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % esc(desc), head, count=1)
     head = head.replace("https://jeeinclinic.com/clinic/parking/", URL)

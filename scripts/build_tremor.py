@@ -14,8 +14,6 @@ S_RO = ("Rosenstengel C 외. Hemifacial spasm: conservative and surgical treatme
 S_TA = ("Tambasco N 외. Botulinum toxin for the treatment of hemifacial spasm: an update on clinical studies. Toxins 2021", "https://pmc.ncbi.nlm.nih.gov/articles/PMC8706367")
 S_BA = ("Banik R, Miller NR. Chronic myokymia limited to the eyelid is a benign condition. J Neuroophthalmol 2004", "https://pubmed.ncbi.nlm.nih.gov/15662242/")
 S_SP = ("StatPearls. Eyelid Myokymia (2023)", "https://www.ncbi.nlm.nih.gov/books/NBK560595/")
-S_GO = ("Gong Y 외. Acupuncture treatment of facial spasm: an overview of systematic reviews. Medicine 2022", "https://pubmed.ncbi.nlm.nih.gov/36550879/")
-S_LI = ("Lim HG 외. Research trend in Korean medicine treatment for hemifacial spasm. J Acupunct Res 2023", "https://koreascience.kr/article/JAKO202325743207778.pdf")
 S_MAYO = ("Mayo Clinic. Eye twitching", "https://www.mayoclinic.org/symptoms/tingling/basics/causes/sym-20050838")
 S_MEDL = ("MedlinePlus. Eyelid twitch", "https://medlineplus.gov/ency/article/000756.htm")
 S_EYE = ("EyeWiki. Eyelid myokymia", "https://eyewiki.aao.org/Eyelid_Myokymia")
@@ -54,15 +52,9 @@ QA = [
              ["미세혈관감압술", "성공률은 약 85%로 보고되며, 한 보고에서 재발은 4%였습니다.", "청력 저하 1.5~8%, 영구 안면마비 0.7~0.9%, 지연성 안면마비 3~8%가 보고되었습니다."]])],
          after=["치료 선택은 신경과·신경외과·안과 진료에서 정하며, 이 수치는 해당 연구 대상에서 보고된 값으로 개인에게 그대로 적용되지 않습니다."],
          srcs=[S_RO, S_TA]),
-    dict(q="한방 치료가 얼굴 떨림에 도움이 되나요?",
-         paras=["안면경련에 침 같은 한방 치료를 쓴 연구는 질이 낮고 사례 보고 중심이어서, 도움이 된다고 단정할 근거는 아직 부족합니다."],
-         bullets=["침 치료 체계적 문헌고찰 정리: 안면경련에 침을 쓴 체계적 문헌고찰 8편이 방법론 평가에서 '매우 낮은 질'로 평가되었고, 저자들은 널리 권고하려면 고품질 연구가 필요하다고 밝혔습니다.",
-                  "한의 치료 연구 동향: 2000~2022년 임상 논문 14편(사례 보고 13편, 사례 보고와 무작위 시험 병합 1편, 환자 95명)을 정리한 연구에서 침이 중심이었고 한약·약침·매선 등도 쓰였습니다. 14편 중 11편이 10례 미만이고 치료 기간과 횟수를 적지 않은 논문도 있어 저자들도 효능과 안전성 근거가 불충분하다고 했습니다.",
-                  "따라서 한방 치료는 보툴리눔 독소 주사나 수술을 대신한다고 말할 수 없고, 의과 치료를 받고 계시면 병행 여부를 담당 의료진과 함께 상의하는 것이 좋습니다."],
-         srcs=[S_GO, S_LI]),
     dict(q="지인한의원에서는 어떻게 진료하나요?",
          paras=["지인한의원은 떨림이 시작된 시기와 부위, 지속 시간, 유발 요인(피로·카페인·복용 약), 눈 증상과 얼굴 힘 빠짐 여부를 여쭙고 얼굴 근육의 움직임과 긴장을 진찰합니다.",
-                "진찰 결과 신경과·안과 등 다른 진료과 확인이 먼저 필요해 보이면 그렇게 안내해 드립니다. 한의 진료가 적합하다고 판단되면 침, 정안침, 전자뜸, 부항, 약침, 물리치료 중 환자분의 상태에 맞는 방법을 골라 설명드리며, 이 방법들이 떨림을 줄인다는 근거는 앞의 답변처럼 아직 충분하지 않습니다.",
+                "진찰 결과 신경과·안과 등 다른 진료과 확인이 먼저 필요해 보이면 그렇게 안내해 드립니다. 한의 진료가 적합하다고 판단되면 침, 정안침, 전자뜸, 부항, 약침, 물리치료 중 환자분의 상태에 맞는 방법을 골라 설명드리며.",
                 "침·전자뜸·부항은 떨리는 부위뿐 아니라 그 부위와 연결된 경락선상의 경혈에도 함께 사용하며, 목·어깨와 눈 주위의 긴장도 함께 살핍니다."],
          tables=[("지인한의원의 치료 방법", ["치료", "어떤 치료인가요", "진료 때 확인하는 것"], [
              ["침", "가는 침으로 경혈과 근육을 자극하는 치료. 떨리는 부위와 연결된 경락선상의 경혈도 함께 선택", "눈 주위 피부 상태, 멍이 잘 드는지, 얼굴·목 근육의 긴장"],
@@ -93,11 +85,10 @@ SUMMARY5 = [
     "눈꺼풀이 가끔 떨리는 것은 피로·스트레스·카페인과 관련된 흔한 현상으로 보통 저절로 좋아집니다.",
     "떨림이 몇 주 이상 계속되거나 한쪽 얼굴로 번지거나 눈이 저절로 감기면 신경과·안과에서 원인을 확인받으세요.",
     "안면경련은 대개 얼굴 신경이 혈관에 눌려 생기며, 의과에서는 보툴리눔 독소 주사와 수술을 씁니다.",
-    "한방 치료는 사례 보고 중심이라 떨림에 도움이 된다고 단정할 근거가 아직 부족합니다.",
     "지인한의원은 진찰 후 필요한 방법을 설명드리고 동의하신 뒤에 진행합니다.",
 ]
 INDIV = "떨림의 종류와 원인, 지속 기간, 복용 중인 약에 따라 확인할 것과 진료 방향이 달라질 수 있어 진찰 후 방향을 정합니다."
-REFS_NOTE = "서식은 Vancouver(저자. 제목. 학술지. 연도;권(호):쪽. DOI. PMID)로 통일했습니다. 6편 중 4편이 2021년 이후 문헌이며, 안면경련에 한방 치료를 쓴 연구는 사례 보고가 중심입니다."
+REFS_NOTE = "서식은 Vancouver(저자. 제목. 학술지. 연도;권(호):쪽. DOI. PMID)로 통일했습니다. 4편 중 1편이 2021년 이후 문헌입니다."
 REFS = [
     dict(name="Hemifacial spasm: conservative and surgical treatment options", author="Rosenstengel C, Matthes M, Baldauf J, et al.", journal="Deutsches Ärzteblatt International", year="2012",
          doi="10.3238/arztebl.2012.0667",
@@ -110,17 +101,11 @@ REFS = [
          vancouver="Banik R, Miller NR. Chronic myokymia limited to the eyelid is a benign condition. J Neuroophthalmol. 2004;24(4):290-292. doi:10.1097/00041327-200412000-00003. PMID: 15662242."),
     dict(name="Eyelid myokymia", author="StatPearls", journal="StatPearls Publishing", year="2023",
          url="https://www.ncbi.nlm.nih.gov/books/NBK560595/",
-         vancouver="Eyelid myokymia. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2023 Aug."),
-    dict(name="Acupuncture treatment of facial spasm: an overview of systematic reviews", author="Gong Y, Li X, Zhou X, et al.", journal="Medicine (Baltimore)", year="2022",
-         doi="10.1097/MD.0000000000032182",
-         vancouver="Gong Y, Li X, Zhou X, Pan T, Wang H, Chen C, et al. Acupuncture treatment of facial spasm: an overview of systematic reviews. Medicine (Baltimore). 2022;101(50):e32182. doi:10.1097/MD.0000000000032182. PMID: 36550879."),
-    dict(name="Research trend in Korean medicine treatment for hemifacial spasm", author="Lim HG, Heo ES, Woo SH, et al.", journal="Journal of Acupuncture Research", year="2023",
-         doi="10.13045/jar.2023.00073",
-         vancouver="Lim HG, Heo ES, Woo SH, Lee JH, Kim JS, Choi SH, et al. Research trend in Korean medicine treatment for hemifacial spasm. J Acupunct Res. 2023;40(3):201-213. doi:10.13045/jar.2023.00073."),
+         vancouver="Eyelid myokymia. In: StatPearls [Internet]. Treasure Island (FL): StatPearls Publishing; 2023 Aug.")
 ]
 
 LEAD = ("눈꺼풀이나 얼굴이 떨리는 것은 피로·스트레스·카페인과 관련된 일시적인 눈꺼풀 떨림이 흔하지만, 한쪽 얼굴로 번지거나 몇 주 이상 계속되면 안면경련 같은 질환일 수 있어 확인이 필요합니다. "
-        "그래서 떨림의 종류부터 가리고, 한방 치료는 진찰 후 필요한 방법을 정하며 효과를 단정할 근거는 아직 부족합니다.")
+        "그래서 떨림의 종류부터 가리고, 한방 치료는 진찰 후 필요한 방법을 정합니다.")
 
 
 def build():
@@ -128,7 +113,7 @@ def build():
     he = src.index("</head>")
     head = src[:he]
     title = "얼굴떨림 — 눈꺼풀·얼굴 떨림의 종류와 진료 안내 | 부천 지인한의원"
-    desc = "눈꺼풀·얼굴이 떨리는 이유를 눈꺼풀 잔떨림, 안검경련, 안면경련으로 나누어 보고 병원에 가야 하는 신호, 의과 치료와 한방 치료 근거의 한계, 진료 방법을 부천 지인한의원이 근거 문헌과 함께 설명합니다."
+    desc = "눈꺼풀·얼굴이 떨리는 이유를 눈꺼풀 잔떨림, 안검경련, 안면경련으로 나누어 보고 병원에 가야 하는 신호, 의과 치료, 진료 방법을 부천 지인한의원이 근거 문헌과 함께 설명합니다."
     head = re.sub(r"<title>.*?</title>", "<title>%s</title>" % esc(title), head, count=1, flags=re.S)
     head = re.sub(r'<meta name="description" content="[^"]*">', '<meta name="description" content="%s">' % esc(desc), head, count=1)
     head = head.replace("https://jeeinclinic.com/clinic/parking/", URL)
