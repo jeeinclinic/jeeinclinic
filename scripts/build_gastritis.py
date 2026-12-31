@@ -189,7 +189,7 @@ def build():
     <a class="c-naver" href="https://booking.naver.com/booking/13/bizes/185044" target="_blank" rel="noopener">네이버 예약</a>
   </div>
   <h2>소화장애 관련 다른 안내</h2>
-  <div class="sib"><a href="/digestion/gastric-ulcer/">위궤양</a><a href="/digestion/gastritis/" aria-current="page">위염</a><a href="/digestion/ibs/">과민성대장증후군</a><a href="/digestion/">소화장애</a></div>
+  <div class="sib"><a href="/digestion/gastric-spasm/">위경련</a><a href="/digestion/gastric-ulcer/">위궤양</a><a href="/digestion/gastritis/" aria-current="page">위염</a><a href="/digestion/ibs/">과민성대장증후군</a><a href="/digestion/">소화장애</a></div>
 </article>""" % (esc(LEAD), pledge, qa, summ, esc(INDIV), gen, esc(REFS_NOTE), refs)
     rest = src[he + len("</head>"):]
     a0, a1 = rest.index("<article>"), rest.index("</article>") + len("</article>")
